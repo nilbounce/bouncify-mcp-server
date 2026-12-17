@@ -1,0 +1,36 @@
+{
+  "$comment": "Glama.ai MCP directory metadata — submit at https://glama.ai/mcp/servers (re-validate against the live listing form at submission time; checked 2026-12-09).",
+  "name": "bouncify-mcp-server",
+  "displayName": "Bouncify Email Verification",
+  "description": "Email verification MCP server: verify single emails (1 credit), check domain health for free (MX, SPF, DMARC, DKIM selectors, disposable flags — keyless, zero credits), estimate list verification costs against published pricing, and track bulk verification jobs. Works with Claude Desktop, Cursor and any MCP client via npx.",
+  "maintainers": [
+    {
+      "name": "bouncify",
+      "url": "https://github.com/nilbounce"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nilbounce/bouncify-mcp-server"
+  },
+  "homepage": "https://bouncify.io",
+  "license": "MIT",
+  "categories": [
+    "developer-tools",
+    "email"
+  ],
+  "transport": {
+    "type": "stdio",
+    "command": "npx",
+    "args": ["-y", "@bouncify/mcp-server"]
+  },
+  "package": {
+    "registry": "npm",
+    "name": "@bouncify/mcp-server"
+  },
+  "remoteEndpoint": {
+    "type": "streamable-http",
+    "url": "https://mcp.bouncify.io/mcp",
+    "note": "Hosted remote variant (Bearer auth) — same credit pool, same verdicts."
+  }
+}

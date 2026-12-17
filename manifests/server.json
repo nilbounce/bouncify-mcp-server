@@ -1,0 +1,43 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.bouncify/mcp-server",
+  "title": "Bouncify Email Verification",
+  "description": "Email verification MCP server: verify single emails, check domain health for free (MX/SPF/DMARC/DKIM, keyless), estimate list costs against published pricing, and track bulk verification jobs. Stdio via npx; a hosted remote endpoint is also published.",
+  "version": "0.1.0",
+  "homepage": "https://bouncify.io",
+  "repository": {
+    "url": "https://github.com/nilbounce/bouncify-mcp-server",
+    "source": "github"
+  },
+  "authors": [
+    {
+      "name": "Bouncify"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@bouncify/mcp-server",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio",
+        "bin": {
+          "bouncify-mcp": "dist/index.js"
+        }
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.bouncify.io/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {bouncify_api_key}",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}

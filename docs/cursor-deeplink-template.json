@@ -1,0 +1,11 @@
+{
+  "$comment": "Template for a one-click Cursor install deeplink. Generate by URL-encoding the stdio server JSON (without any real key) and appending it as the config parameter. Example shape below; encode before use.",
+  "deeplink_template": "cursor://anysphere.cursor-deeplink/mcp/install?productName=Cursor&config=<urlencoded-config-json>",
+  "config_json_to_encode": {
+    "command": "npx",
+    "args": ["-y", "@bouncify/mcp-server"],
+    "env": {
+      "BOUNCIFY_API_KEY": "<YOUR_API_KEY>"
+    }
+  }
+}

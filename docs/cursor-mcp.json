@@ -1,0 +1,12 @@
+{
+  "$comment": "Cursor MCP config snippet — save as .cursor/mcp.json in the workspace (or add to the global config), replacing <YOUR_API_KEY>.",
+  "mcpServers": {
+    "bouncify": {
+      "command": "npx",
+      "args": ["-y", "@bouncify/mcp-server"],
+      "env": {
+        "BOUNCIFY_API_KEY": "<YOUR_API_KEY>"
+      }
+    }
+  }
+}

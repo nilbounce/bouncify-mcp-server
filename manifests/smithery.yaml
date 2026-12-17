@@ -1,0 +1,25 @@
+# Smithery manifest for @bouncify/mcp-server
+# Submit/claim at https://smithery.ai — re-validate against the Smithery
+# server-config schema at submission time (checked 2026-12-09).
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      bouncifyApiKey:
+        type: string
+        title: Bouncify API Key
+        description: >-
+          Bouncify API key. Optional for check_domain_health and estimate_list_cost
+          (both run keyless and spend zero credits); required for verify_email and
+          bulk_status. Claim 100 free non-expiring credits at
+          https://app.bouncify.io/register
+    # Deliberately NOT schema-required: two of the four tools work without a key.
+    # Per-tool requirements are enforced server-side and documented in descriptions.
+    required: []
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "@bouncify/mcp-server"],
+      env: config && config.bouncifyApiKey ? { BOUNCIFY_API_KEY: config.bouncifyApiKey } : {}
+    })

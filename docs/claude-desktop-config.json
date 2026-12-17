@@ -1,0 +1,12 @@
+{
+  "$comment": "Claude Desktop config snippet — paste into claude_desktop_config.json (Settings → Developer → Edit Config), replacing <YOUR_API_KEY>.",
+  "mcpServers": {
+    "bouncify": {
+      "command": "npx",
+      "args": ["-y", "@bouncify/mcp-server"],
+      "env": {
+        "BOUNCIFY_API_KEY": "<YOUR_API_KEY>"
+      }
+    }
+  }
+}
