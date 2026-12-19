@@ -68,7 +68,7 @@ async function main(): Promise<void> {
         '  --help, -h            Show this help',
         '',
         'TOOLS',
-        '  verify_email          1 credit — requires API key',
+        '  verify_email          1 credit per resolved result (unknown -> 0, auto-refunded) — requires API key',
         '  check_domain_health   FREE (DNS-based, no key, zero credits)',
         '  estimate_list_cost    FREE (published pricing, no key)',
         '  bulk_status           bulk job progress — requires API key',

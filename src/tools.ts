@@ -13,7 +13,7 @@ import { estimateListCost, renderEstimate, isCurrency, CURRENCIES, balanceUnavai
 export const toolDefs = [
   {
     name: 'verify_email',
-    description: 'Verify a single email address with Bouncify (costs 1 credit; requires BOUNCIFY_API_KEY). ' +
+    description: 'Verify a single email address with Bouncify (costs 1 credit per resolved result; "unknown" results cost 0 credits — billed credits are automatically refunded; requires BOUNCIFY_API_KEY). ' +
       'Returns the verdict of record. Interpretation guidance (Bouncify docs): apart from "undeliverable", ' +
       'do not reject "deliverable" / "accept all" / "unknown" addresses outright — treat risky ones carefully.',
     schema: {

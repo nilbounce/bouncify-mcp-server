@@ -18,7 +18,7 @@ npx -y @bouncify/mcp-server
 
 | Tool | API key needed? | Credits | What it does |
 |---|---|---|---|
-| `verify_email` | **Yes** | 1 / email | Verifies a single email address; returns the verdict of record (`deliverable`, `undeliverable`, `accept_all`, `unknown`, `do_not_mail`) with detail flags (disposable, role, free provider, spamtrap). |
+| `verify_email` | **Yes** | 1 / resolved result; unknown → 0 credits (auto-refunded) | Verifies a single email address; returns the verdict of record (`deliverable`, `undeliverable`, `accept_all`, `unknown`, `do_not_mail`) with detail flags (disposable, role, free provider, spamtrap). |
 | `check_domain_health` | No — **free** | **0** | MX records, sending-provider heuristic, SPF, DMARC, common DKIM selectors, known-disposable-domain flag for a domain. DNS-based; catch-all behaviour is not measured (reported as `null`). |
 | `estimate_list_cost` | No — **free** | **0** | Estimates verification cost for a list against the published pricing (pay-as-you-go packs + monthly subscriptions, USD/EUR/INR), including the 100 free credits every new account receives. Optional credit-balance passthrough when a key is set. |
 | `bulk_status` | **Yes** | 0 | Progress of a bulk verification job (submitted via the Bouncify API or dashboard). Status-dependent fields appear only when meaningful. |
@@ -110,6 +110,7 @@ Prices shown by `estimate_list_cost` come from the
 - **Pay-as-you-go packs** (one-time, credits never expire) — USD: 3K $12 · 10K $24 · 30K $49 · 100K $119 · 200K $199 · 500K $379 · 1M $599 · 2M $999 (EUR and INR ladders published on the same page)
 - **Monthly subscriptions** — USD: 10K $19 · 30K $39 · 100K $99 · 200K $159 · 500K $299 · 1M $479 (EUR equivalents on the page; no INR subscription tiers published)
 - **100 free credits** on signup — subtracted first by the estimator.
+- **0 credits on unknown verdicts** — Bounced/unknown verdicts cost 0 credits — credits billed on unknown results are automatically refunded (live billing policy, see the remote server's tools/list).
 
 ## Development
 
